@@ -4,7 +4,7 @@
 
 **One word leads to another.**
 
-A polished, production-ready multiplayer English word-chain game with **Bengali pronunciation & meanings**, built with **Next.js 16**, **TypeScript**, **Tailwind CSS v4**, **MySQL 8.4**, and **Progressive Web App (PWA)** offline support.
+A polished, production-ready multiplayer **full free**, open source and **Ad free** English word-chain game with **Bengali pronunciation & meanings**, built with **Next.js 16**, **TypeScript**, **Tailwind CSS v4**, **MySQL 8.4**, and **Progressive Web App (PWA)** offline support.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16.5-1E2428?style=flat-square&logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-1E2428?style=flat-square&logo=typescript&logoColor=white)
@@ -18,11 +18,11 @@ A polished, production-ready multiplayer English word-chain game with **Bengali 
 
 ## Overview
 
-In **M-Word**, players race to build a chain of valid English words where each word must start with the **last letter** of the previous accepted word:
+In **M-Word**, players race to build a **D free** chain of valid English words where each word must start with the **last letter** of the previous accepted word:
 
 > `APPLE` → **`E`**`LEPHAN`**`T`** → **`T`**`IGE`**`R`** → **`R`**`ABBI`**`T`**
 
-Play live with friends online, pass a single device locally, or challenge **Easy / Medium / Hard** deterministic bots completely offline — backed by a curated **274,134-word** English dictionary shared identically across server and client, with **Bengali pronunciation (`উচ্চারণ`) and meaning (`অর্থ`)** shown as you play.
+Play totally **FREE** live with friends online, pass a single device locally, or challenge **Easy / Medium / Hard** deterministic bots completely offline — backed by a curated **274,134-word** English dictionary shared identically across server and client, with **Bengali pronunciation (`উচ্চারণ`) and meaning (`অর্থ`)** shown as you play.
 
 ---
 
