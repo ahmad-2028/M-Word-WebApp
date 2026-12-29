@@ -9,6 +9,7 @@ Managed via ordered SQL migrations in `db/migrations/` and run with `npm run db:
 | `003_phase4_rooms_matchmaking.sql` | `game_rooms` access/password/word_target/countdown/version columns, `room_players`, `matches`, `match_players` |
 | `004_phase5_gameplay_scoring.sql` | `DECIMAL(10,1)` scores on `profiles`/`match_players`, `match_moves`, `match_score_events`, `match_events` |
 | `005_phase7_admin_moderation.sql` | `moderation_words`, `user_reports`, `admin_audit_logs` |
+| `007_match_history_visibility.sql` | `show_history` boolean column on `game_rooms` and `matches` (Show history / Hide history mode) |
 
 ## Key Integrity & Security Guarantees
 - `profiles.uid` — `CHAR(6) UNIQUE` + `CHECK (uid REGEXP '^[0-9]{6}$')` allowing leading zeros (`"004207"`).

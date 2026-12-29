@@ -43,6 +43,7 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { EmptyState } from "@/components/ui/empty-state";
 import { useToast } from "@/components/ui/toast";
+import { HistoryModeField } from "@/components/game/history-mode-field";
 import { cn } from "@/lib/cn";
 
 const STARTER_WORDS = [
@@ -116,6 +117,7 @@ function OfflineHubInner() {
   const [customTarget, setCustomTarget] = useState("40");
   const [timer, setTimer] = useState<0 | 15 | 20 | 30>(20);
   const [minWordLength, setMinWordLength] = useState(2);
+  const [showHistory, setShowHistory] = useState(true);
   const [error, setError] = useState("");
   const [starting, setStarting] = useState(false);
 
@@ -281,6 +283,7 @@ function OfflineHubInner() {
         turnTimerSeconds: timer,
         minWordLength,
         passThePhone: tab === "local" ? passThePhone : false,
+        showHistory,
         startingWord,
         currentWord: startingWord,
         requiredLetter,
@@ -390,7 +393,7 @@ function OfflineHubInner() {
               className={cn(
                 "inline-flex cursor-pointer items-center justify-center gap-2 rounded-[10px] py-2.5 text-sm font-semibold transition-colors",
                 tab === "local"
-                  ? "bg-[var(--primary)] text-white"
+                  ? "bg-[var(--primary)] text-[var(--primary-ink)]"
                   : "text-[var(--text-body)] hover:bg-[var(--surface-subtle)]"
               )}
             >
@@ -405,7 +408,7 @@ function OfflineHubInner() {
               className={cn(
                 "inline-flex cursor-pointer items-center justify-center gap-2 rounded-[10px] py-2.5 text-sm font-semibold transition-colors",
                 tab === "bot"
-                  ? "bg-[var(--primary)] text-white"
+                  ? "bg-[var(--primary)] text-[var(--primary-ink)]"
                   : "text-[var(--text-body)] hover:bg-[var(--surface-subtle)]"
               )}
             >
@@ -693,6 +696,8 @@ function OfflineHubInner() {
                   </div>
                 </fieldset>
               </div>
+
+              <HistoryModeField value={showHistory} onChange={setShowHistory} />
             </div>
 
             {error && (

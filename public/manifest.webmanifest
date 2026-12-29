@@ -1,14 +1,14 @@
 {
   "name": "M-Word — Word Chain Game",
   "short_name": "M-Word",
-  "description": "One word leads to another. Play multiplayer English word chains online, offline, or against a bot.",
+  "description": "One word leads to another. Play English word chains online, offline, or against a bot with Bengali pronunciation & meanings.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#F6F7F4",
-  "theme_color": "#315CEB",
-  "categories": ["games", "word", "entertainment"],
+  "background_color": "#F5F4EF",
+  "theme_color": "#1E2428",
+  "categories": ["games", "word", "education"],
   "icons": [
     {
       "src": "/icons/icon-192.png",

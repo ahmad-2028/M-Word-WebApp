@@ -7,12 +7,12 @@ import { cn } from "@/lib/cn";
 export type AvatarStatus = "online" | "playing" | "offline";
 
 const paletteClasses = [
-  "bg-[#315CEB] text-white",
-  "bg-[#23845D] text-white",
-  "bg-[#D88B1C] text-white",
-  "bg-[#B6475C] text-white",
-  "bg-[#4B5872] text-white",
-  "bg-[#2D6E8C] text-white",
+  "bg-[#1E2428] text-[#F5F4EF]",
+  "bg-[#216E50] text-white",
+  "bg-[#9A7432] text-white",
+  "bg-[#9E4246] text-white",
+  "bg-[#4A535B] text-white",
+  "bg-[#2D5F6F] text-white",
 ];
 
 const presetColorMap = new Map<string, string>(

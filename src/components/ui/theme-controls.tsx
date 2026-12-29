@@ -92,7 +92,7 @@ export function ThemeSegmentedControl() {
               className={cn(
                 "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px]",
                 active
-                  ? "bg-[var(--primary)] text-white"
+                  ? "bg-[var(--primary)] text-[var(--primary-ink)]"
                   : "bg-[var(--surface-subtle)] text-[var(--text-body)]"
               )}
             >

@@ -44,20 +44,20 @@ export function HomeProfileBar() {
   }
 
   return (
-    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-5">
+    <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-5">
       <div className="flex min-w-0 items-center gap-3">
         <Avatar name="Guest Player" size="sm" />
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-[var(--text)]">Guest Player</p>
+          <p className="text-sm font-semibold text-[var(--text)]">Playing as Guest</p>
           <p className="text-xs text-[var(--text-muted)]">
-            Sign in with Google to save ratings, friends, and match history.
+            Sign in with Google to save stats, friends, and online rooms.
           </p>
         </div>
       </div>
       <Link
         href="/login"
         className={buttonClassName({
-          variant: "ghost",
+          variant: "outline",
           size: "sm",
           className: "shrink-0",
         })}

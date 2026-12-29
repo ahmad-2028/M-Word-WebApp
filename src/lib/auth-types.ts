@@ -3,12 +3,12 @@ export type AccountStatus = "active" | "suspended" | "banned" | "deleted";
 export type PresenceStatus = "online" | "offline";
 
 export const AVATAR_PRESETS = [
-  { key: "preset:cobalt", label: "Cobalt", bg: "#315CEB" },
-  { key: "preset:emerald", label: "Emerald", bg: "#23845D" },
-  { key: "preset:amber", label: "Amber", bg: "#D88B1C" },
-  { key: "preset:coral", label: "Coral", bg: "#C24B54" },
-  { key: "preset:teal", label: "Teal", bg: "#266D8A" },
-  { key: "preset:slate", label: "Slate", bg: "#49566E" },
+  { key: "preset:slate", label: "Charcoal", bg: "#1E2428" },
+  { key: "preset:emerald", label: "Forest", bg: "#216E50" },
+  { key: "preset:amber", label: "Brass", bg: "#9A7432" },
+  { key: "preset:coral", label: "Crimson", bg: "#9E4246" },
+  { key: "preset:teal", label: "Harbor", bg: "#2D5F6F" },
+  { key: "preset:cobalt", label: "Stone", bg: "#4A535B" },
 ] as const;
 
 export type AvatarPresetKey = (typeof AVATAR_PRESETS)[number]["key"];

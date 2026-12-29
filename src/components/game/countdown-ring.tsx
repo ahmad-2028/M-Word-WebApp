@@ -32,7 +32,7 @@ export function CountdownRing({
   const textColor = isCritical
     ? "text-[var(--danger)]"
     : isWarning
-      ? "text-[#B57B05] dark:text-[var(--accent)]"
+      ? "text-[var(--accent-strong)]"
       : "text-[var(--text)]";
 
   return (

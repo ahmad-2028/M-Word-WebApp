@@ -289,7 +289,7 @@ export default function ProfilePage() {
             label: "Highest Score",
             value: String(profile.stats.highestScore),
             Icon: Zap,
-            tone: "text-[#B57B05] dark:text-[var(--accent)] bg-[var(--accent-soft)]",
+            tone: "text-[var(--accent-strong)] bg-[var(--accent-soft)]",
           },
         ].map(({ label, value, Icon, tone }) => (
           <Card key={label} padding="sm" className="rounded-[14px]">

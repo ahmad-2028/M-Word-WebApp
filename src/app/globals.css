@@ -1,63 +1,65 @@
 @import "tailwindcss";
 
 /* -------------------------------------------------------------------------- */
-/* M-Word Design System Tokens                                                */
-/* Light palette follows exact brand tokens; dark palette is hand-crafted.    */
-/* Uses native color-scheme + light-dark() with prefers-color-scheme fallback */
+/* M-Word Editorial Design System                                             */
+/* Anchored directly to logo.jpg: warm ivory paper (#F5F4EF), deep slate ink  */
+/* (#1E2428), and antique burnished brass/gold (#B58C44 / #C0A065).           */
 /* -------------------------------------------------------------------------- */
 
 :root {
   color-scheme: light dark;
 
-  /* Raw light palette */
-  --bg-light: #f6f7f4;
-  --surface-light: #ffffff;
-  --surface-subtle-light: #eef0ec;
-  --surface-hover-light: #f1f3f0;
-  --text-light: #1d2735;
-  --text-body-light: #3b4656;
-  --text-muted-light: #748091;
-  --primary-light: #315ceb;
-  --primary-hover-light: #254bd0;
-  --primary-soft-light: #eaf0ff;
-  --primary-ink-light: #ffffff;
-  --accent-light: #f2bd52;
-  --accent-soft-light: #fff6df;
-  --accent-ink-light: #3d2a00;
-  --success-light: #23845d;
-  --success-soft-light: #e6f4ee;
-  --danger-light: #d84f52;
-  --danger-soft-light: #fdecec;
-  --border-light: #e6e9ee;
-  --border-strong-light: #cfd5df;
-  --shadow-card-light: 0 1px 2px rgba(29, 39, 53, 0.04), 0 6px 18px rgba(29, 39, 53, 0.035);
-  --shadow-tile-light: 0 2px 0 rgba(29, 39, 53, 0.08), 0 10px 24px rgba(49, 92, 235, 0.14);
+  /* Raw light palette — warm cotton paper & charcoal ink */
+  --bg-light: #f5f4ef;
+  --surface-light: #fffdf9;
+  --surface-subtle-light: #ebe8df;
+  --surface-hover-light: #f0ede4;
+  --text-light: #1e2428;
+  --text-body-light: #3f484f;
+  --text-muted-light: #5c6469;
+  --primary-light: #1e2428;
+  --primary-hover-light: #2e373d;
+  --primary-soft-light: #e8e4d9;
+  --primary-ink-light: #faf8f3;
+  --accent-light: #c0a065;
+  --accent-strong-light: #805c1c;
+  --accent-soft-light: #f4ebd6;
+  --accent-ink-light: #2c1f06;
+  --success-light: #216e50;
+  --success-soft-light: #e4f0ea;
+  --danger-light: #b53d40;
+  --danger-soft-light: #f8e7e7;
+  --border-light: #ddd8cc;
+  --border-strong-light: #c3bba7;
+  --shadow-card-light: 0 1px 2px rgba(30, 36, 40, 0.04), 0 8px 24px rgba(30, 36, 40, 0.03);
+  --shadow-tile-light: 0 3px 0 rgba(16, 20, 23, 0.25), 0 12px 24px rgba(30, 36, 40, 0.14);
 
-  /* Raw dark palette (crafted slate-ink, not inverted) */
-  --bg-dark: #0f141d;
-  --surface-dark: #161d29;
-  --surface-subtle-dark: #1e2736;
-  --surface-hover-dark: #232e40;
-  --text-dark: #edf1f7;
-  --text-body-dark: #c5cedb;
-  --text-muted-dark: #93a0b4;
-  --primary-dark: #4a70f5;
-  --primary-hover-dark: #3b60e6;
-  --primary-soft-dark: #1a2848;
-  --primary-ink-dark: #ffffff;
-  --accent-dark: #f5c761;
-  --accent-soft-dark: #332912;
-  --accent-ink-dark: #261b02;
-  --success-dark: #3ab582;
-  --success-soft-dark: #122d24;
-  --danger-dark: #ef6a6d;
-  --danger-soft-dark: #33191d;
-  --border-dark: #253042;
-  --border-strong-dark: #35445c;
-  --shadow-card-dark: 0 1px 2px rgba(0, 0, 0, 0.28), 0 8px 24px rgba(0, 0, 0, 0.2);
-  --shadow-tile-dark: 0 3px 0 rgba(0, 0, 0, 0.35), 0 12px 28px rgba(74, 112, 245, 0.22);
+  /* Raw dark palette — library obsidian ink & champagne brass */
+  --bg-dark: #121518;
+  --surface-dark: #191d21;
+  --surface-subtle-dark: #22272c;
+  --surface-hover-dark: #292f35;
+  --text-dark: #f2efe6;
+  --text-body-dark: #ccc6b9;
+  --text-muted-dark: #9c978b;
+  --primary-dark: #d4b475;
+  --primary-hover-dark: #e0c286;
+  --primary-soft-dark: #2a2419;
+  --primary-ink-dark: #15181b;
+  --accent-dark: #d4b475;
+  --accent-strong-dark: #e3c78d;
+  --accent-soft-dark: #2c2417;
+  --accent-ink-dark: #15181b;
+  --success-dark: #52b58b;
+  --success-soft-dark: #172b22;
+  --danger-dark: #e06c6e;
+  --danger-soft-dark: #2f1b1c;
+  --border-dark: #2b3137;
+  --border-strong-dark: #414850;
+  --shadow-card-dark: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 26px rgba(0, 0, 0, 0.22);
+  --shadow-tile-dark: 0 3px 0 rgba(0, 0, 0, 0.48), 0 14px 28px rgba(212, 180, 117, 0.18);
 
-  /* Fallback defaults (browsers without light-dark) */
+  /* Fallback defaults */
   --bg: var(--bg-light);
   --surface: var(--surface-light);
   --surface-subtle: var(--surface-subtle-light);
@@ -70,6 +72,7 @@
   --primary-soft: var(--primary-soft-light);
   --primary-ink: var(--primary-ink-light);
   --accent: var(--accent-light);
+  --accent-strong: var(--accent-strong-light);
   --accent-soft: var(--accent-soft-light);
   --accent-ink: var(--accent-ink-light);
   --success: var(--success-light);
@@ -81,16 +84,19 @@
   --shadow-card: var(--shadow-card-light);
   --shadow-tile: var(--shadow-tile-light);
 
+  /* Theme-aware logo image display defaults (light) */
+  --logo-light-display: block;
+  --logo-dark-display: none;
+
   /* Radii & Motion */
-  --radius-btn: 12px;
-  --radius-input: 12px;
-  --radius-card: 16px;
-  --radius-card-sm: 14px;
-  --radius-chip: 8px;
+  --radius-btn: 10px;
+  --radius-input: 10px;
+  --radius-card: 14px;
+  --radius-card-sm: 12px;
+  --radius-chip: 6px;
   --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  /* Browser UI alignment */
-  accent-color: var(--primary);
+  accent-color: var(--accent);
   scrollbar-color: var(--border-strong) transparent;
 }
 
@@ -108,6 +114,7 @@
     --primary-soft: var(--primary-soft-dark);
     --primary-ink: var(--primary-ink-dark);
     --accent: var(--accent-dark);
+    --accent-strong: var(--accent-strong-dark);
     --accent-soft: var(--accent-soft-dark);
     --accent-ink: var(--accent-ink-dark);
     --success: var(--success-dark);
@@ -118,20 +125,26 @@
     --border-strong: var(--border-strong-dark);
     --shadow-card: var(--shadow-card-dark);
     --shadow-tile: var(--shadow-tile-dark);
+    --logo-light-display: none;
+    --logo-dark-display: block;
   }
 }
 
-/* Sync manual <meta name="color-scheme"> override back into CSS color-scheme */
+/* Sync manual <meta name="color-scheme"> override back into CSS tokens */
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
   --shadow-card: var(--shadow-card-dark);
   --shadow-tile: var(--shadow-tile-dark);
+  --logo-light-display: none;
+  --logo-dark-display: block;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="light"]) {
   color-scheme: light;
   --shadow-card: var(--shadow-card-light);
   --shadow-tile: var(--shadow-tile-light);
+  --logo-light-display: block;
+  --logo-dark-display: none;
 }
 
 @supports (color: light-dark(white, black)) {
@@ -148,6 +161,7 @@
     --primary-soft: light-dark(var(--primary-soft-light), var(--primary-soft-dark));
     --primary-ink: light-dark(var(--primary-ink-light), var(--primary-ink-dark));
     --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-strong: light-dark(var(--accent-strong-light), var(--accent-strong-dark));
     --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
     --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
     --success: light-dark(var(--success-light), var(--success-dark));
@@ -159,7 +173,6 @@
   }
 }
 
-/* Fallback color mapping when light-dark() is unavailable and user overrides meta */
 @supports not (color: light-dark(white, black)) {
   :root:has(> head > meta[name="color-scheme"][content="dark"]) {
     --bg: var(--bg-dark);
@@ -172,7 +185,9 @@
     --primary: var(--primary-dark);
     --primary-hover: var(--primary-hover-dark);
     --primary-soft: var(--primary-soft-dark);
+    --primary-ink: var(--primary-ink-dark);
     --accent: var(--accent-dark);
+    --accent-strong: var(--accent-strong-dark);
     --accent-soft: var(--accent-soft-dark);
     --accent-ink: var(--accent-ink-dark);
     --success: var(--success-dark);
@@ -193,7 +208,9 @@
     --primary: var(--primary-light);
     --primary-hover: var(--primary-hover-light);
     --primary-soft: var(--primary-soft-light);
+    --primary-ink: var(--primary-ink-light);
     --accent: var(--accent-light);
+    --accent-strong: var(--accent-strong-light);
     --accent-soft: var(--accent-soft-light);
     --accent-ink: var(--accent-ink-light);
     --success: var(--success-light);
@@ -206,8 +223,10 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-manrope), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-bengali: var(--font-bengali), "Noto Sans Bengali", "Hind Siliguri", sans-serif;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-subtle: var(--surface-subtle);
@@ -217,6 +236,7 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-soft: var(--primary-soft);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
@@ -226,7 +246,6 @@
   --color-border-strong: var(--border-strong);
 }
 
-/* Base typography & tactile background */
 html {
   background-color: var(--bg);
   color: var(--text);
@@ -236,32 +255,58 @@ html {
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  line-height: 1.5;
 }
 
 h1, h2, h3, h4, .font-heading {
-  font-family: var(--font-manrope), var(--font-inter), ui-sans-serif, sans-serif;
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
   letter-spacing: -0.02em;
 }
 
+.font-bengali {
+  font-family: var(--font-bengali), "Noto Sans Bengali", sans-serif;
+  font-size-adjust: from-font;
+}
+
+@supports not (font-size-adjust: from-font) {
+  .font-bengali {
+    line-height: 1.55;
+  }
+}
+
+/* Theme-switched logo assets */
+.logo-img-light {
+  display: var(--logo-light-display);
+}
+.logo-img-dark {
+  display: var(--logo-dark-display);
+}
+
 ::selection {
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: var(--accent-soft);
+  color: var(--text);
 }
 
-/* Subtle dot-grid paper texture used sparingly on hero & game table */
+/* Warm subtle ruled-paper texture for gameplay stage & editorial cards */
 .bg-tile-grid {
-  background-image: radial-gradient(color-mix(in srgb, var(--border-strong) 55%, transparent) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-image: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--border) 48%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--border) 48%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 32px 32px;
 }
 
-/* Consistent focus visibility */
 :focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--accent-strong);
   outline-offset: 2px;
 }
 
-/* Native modal dialog scroll containment (no body overflow locking) */
 dialog:modal {
   overscroll-behavior: contain;
 }
@@ -269,15 +314,14 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgba(15, 20, 29, 0.52);
+  background-color: rgba(18, 21, 24, 0.56);
   backdrop-filter: blur(4px);
 }
 
-/* Subtle stateful motion — opt-in for reduced motion safety */
 @keyframes mw-pop-in {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.97);
+    transform: translateY(6px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -294,7 +338,7 @@ dialog::backdrop {
 @keyframes mw-letter-swap {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.94);
+    transform: translateY(8px) scale(0.95);
   }
   to {
     opacity: 1;
@@ -302,14 +346,8 @@ dialog::backdrop {
   }
 }
 
-.animate-pop-in {
-  opacity: 1;
-}
-
-.animate-shake {
-  transform: none;
-}
-
+.animate-pop-in,
+.animate-shake,
 .animate-letter-swap {
   opacity: 1;
 }
@@ -324,21 +362,15 @@ dialog::backdrop {
   .animate-letter-swap {
     animation: mw-letter-swap 210ms var(--ease-ui) both;
   }
-}
-
-/* Dialog entry animation */
-@media (prefers-reduced-motion: no-preference) {
   dialog[open] {
     animation: mw-pop-in 180ms var(--ease-ui) both;
   }
 }
 
-/* Tabular figures for timers, scores & stats */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Respect user in-app reduced motion setting toggle */
 html[data-reduced-motion="true"] *,
 html[data-reduced-motion="true"] *::before,
 html[data-reduced-motion="true"] *::after {

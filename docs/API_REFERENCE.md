@@ -12,8 +12,9 @@ Error envelope:
 }
 ```
 
-## Health
+## Health & Dictionary
 - `GET /api/v1/health` (Public) — DB connectivity, `apiVersion`, `googleAuthConfigured`, and active dictionary metadata.
+- `GET /api/v1/dictionary/bn?word=apple` (Public) — Returns Bengali pronunciation (`উচ্চারণ`) and meaning (`অর্থ`) from the curated local glossary, in-memory cache, or MyMemory translation fallback.
 
 ## Authentication
 - `GET /api/v1/auth/google/start?next=/dashboard` — Initiates Google OAuth 2.0 PKCE (`S256`) flow.
@@ -43,7 +44,7 @@ Error envelope:
 
 ## Online Rooms, Matchmaking & Invitations
 - `GET /api/v1/rooms?scope=public|mine` (Auth) — Lists open public rooms or caller's waiting rooms.
-- `POST /api/v1/rooms` (Auth) — Creates room with validated `wordTarget` (`10–500`), `turnTimerSeconds` (`0|15|20|30`), `maxPlayers` (`2–8`), `visibility`, `accessMode` (`open|invite_only|password`), optional salted-scrypt password.
+- `POST /api/v1/rooms` (Auth) — Creates room with validated `wordTarget` (`10–500`), `turnTimerSeconds` (`0|15|20|30`), `maxPlayers` (`2–8`), `showHistory` (`boolean`), `visibility`, `accessMode` (`open|invite_only|password`), optional salted-scrypt password.
 - `GET /api/v1/rooms/[code]` (Auth) — Authoritative room snapshot (also triggers countdown completion once due).
 - `POST /api/v1/rooms/[code]/join` (Auth) — Body: `{ password? }`. Enforces closed, full, kicked, late-join, block, password, and invite-only checks; supports reconnects.
 - `POST /api/v1/rooms/[code]/leave` (Auth) — Leaves room; transfers host ownership cleanly or closes if empty.
@@ -58,7 +59,7 @@ Error envelope:
 - `POST /api/v1/invites/[id]/respond` (Auth) — Body: `{ action: "accept" | "decline" }`. Checks MySQL `NOW(3)` expiry and room availability.
 
 ## Server-Authoritative Matches
-- `GET /api/v1/matches/[id]` (Auth, Participant) — Full snapshot including fractional scores, rankings, moves (offensive entries masked as `"Removed word"`), and score-event ledger.
+- `GET /api/v1/matches/[id]` (Auth, Participant) — Full snapshot including fractional scores, rankings, `showHistory`, moves (offensive entries masked as `"Removed word"`; earlier moves withheld while `active` when `showHistory` is `false`), and score-event ledger.
 - `POST /api/v1/matches/[id]/moves` (Auth, Active Turn Owner) — Body: `{ word, expectedSeq }`. Row-locked validation against shared `src/core/game-engine` + live DB moderation words.
 - `POST /api/v1/matches/[id]/timeout` (Auth) — Idempotently applies `-0.5` penalty when server clock exceeds `turn_deadline_at`.
 - `GET /api/v1/matches/[id]/stream` (Auth, Participant) — SSE stream emitting `match`, `match_completed`, `ping`.

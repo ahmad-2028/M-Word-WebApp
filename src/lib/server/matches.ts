@@ -60,6 +60,7 @@ export interface MatchSnapshot {
   successfulWordCount: number;
   turnTimerSeconds: number;
   minWordLength: number;
+  showHistory: boolean;
   startingWord: string;
   currentWord: string;
   requiredLetter: string;
@@ -379,6 +380,12 @@ export async function getMatchSnapshot(
     createdAt: new Date(mv.created_at).toISOString(),
   }));
 
+  const showHistory = m.show_history === undefined ? true : Boolean(m.show_history);
+  // While active with history hidden, only expose the latest move for feedback;
+  // full history is always available on completed matches.
+  const visibleMoves =
+    m.status === "active" && !showHistory ? moves.slice(-1) : moves;
+
   return {
     id: m.id,
     roomId: m.room_id,
@@ -388,6 +395,7 @@ export async function getMatchSnapshot(
     successfulWordCount: Number(m.successful_word_count),
     turnTimerSeconds: Number(m.turn_timer_seconds),
     minWordLength: Number(m.min_word_length),
+    showHistory,
     startingWord: m.starting_word,
     currentWord: m.current_word,
     requiredLetter: m.required_letter,
@@ -404,7 +412,7 @@ export async function getMatchSnapshot(
     dictionaryVersion: m.dictionary_version,
     players,
     rankings: rankingSummary.players,
-    moves,
+    moves: visibleMoves,
     scoreEvents: scoreEventRows.map((ev) => ({
       id: ev.id,
       userId: ev.user_id,

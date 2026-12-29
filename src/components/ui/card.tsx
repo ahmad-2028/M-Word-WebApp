@@ -9,17 +9,17 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 const variantMap = {
   default:
     "bg-[var(--surface)] border border-[var(--border)] shadow-[var(--shadow-card)]",
-  subtle: "bg-[var(--surface-subtle)] border border-[var(--border)]",
+  subtle: "bg-[var(--surface-subtle)]/75 border border-[var(--border)]",
   bordered: "bg-[var(--surface)] border border-[var(--border-strong)]",
   interactive:
-    "bg-[var(--surface)] border border-[var(--border)] shadow-[var(--shadow-card)] transition-[border-color,transform,box-shadow] duration-180 ease-out hover:border-[var(--border-strong)] hover:-translate-y-[1px]",
+    "bg-[var(--surface)] border border-[var(--border)] shadow-[var(--shadow-card)] transition-[border-color,transform,box-shadow] duration-180 ease-out hover:border-[var(--accent)]/80 hover:-translate-y-[2px]",
 };
 
 const paddingMap = {
   none: "",
   sm: "p-4",
   md: "p-5 sm:p-6",
-  lg: "p-6 sm:p-7",
+  lg: "p-6 sm:p-8",
 };
 
 export function Card({
@@ -31,7 +31,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-[16px]",
+        "rounded-[14px]",
         variantMap[variant],
         paddingMap[padding],
         className
@@ -60,7 +60,7 @@ export function CardTitle({
   return (
     <h2
       className={cn(
-        "font-heading text-lg font-bold leading-snug text-[var(--text)]",
+        "font-heading text-lg font-semibold leading-snug text-[var(--text)]",
         className
       )}
       {...props}

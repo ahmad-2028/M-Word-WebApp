@@ -9,6 +9,7 @@ import {
   Bot,
   CheckCircle2,
   CornerDownLeft,
+  EyeOff,
   Flag,
   Pause,
   Play,
@@ -47,6 +48,8 @@ import { Button, buttonClassName } from "@/components/ui/button";
 import { LetterTile } from "@/components/ui/letter-tile";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { CountdownRing } from "@/components/game/countdown-ring";
+import { WordMeaningBn } from "@/components/game/word-meaning-bn";
+import { WordHistoryChat } from "@/components/game/word-history-chat";
 import { cn } from "@/lib/cn";
 
 type FeedbackTone = "idle" | "correct" | "wrong" | "offensive" | "penalty";
@@ -172,7 +175,7 @@ export default function OfflinePlayPage() {
         const orig = finalMatch.players.find((p) => p.id === r.userId);
         return {
           displayName: r.displayName,
-          avatarColor: orig?.avatarColor ?? "#315CEB",
+          avatarColor: orig?.avatarColor ?? "#1E2428",
           isBot: Boolean(orig?.isBot),
           score: r.score,
           validWords: r.validWords,
@@ -470,7 +473,7 @@ export default function OfflinePlayPage() {
                       </span>
                       <span
                         className="inline-flex h-9 w-9 items-center justify-center rounded-full font-heading text-xs font-extrabold text-white"
-                        style={{ backgroundColor: orig?.avatarColor ?? "#315CEB" }}
+                        style={{ backgroundColor: orig?.avatarColor ?? "#1E2428" }}
                       >
                         {orig?.isBot ? <Bot className="h-4 w-4" /> : getInitials(p.displayName)}
                       </span>
@@ -514,8 +517,9 @@ export default function OfflinePlayPage() {
           </h1>
           <p className="mt-1.5 text-sm text-[var(--text-muted)]">
             Previous word: <strong className="uppercase">{match.currentWord}</strong> · Start with{" "}
-            <strong className="text-[var(--primary)]">{match.requiredLetter}</strong>
+            <strong className="text-[var(--accent-strong)]">{match.requiredLetter}</strong>
           </p>
+          <WordMeaningBn word={match.currentWord} variant="stage" className="mt-2" />
           <Button
             variant="primary"
             size="lg"
@@ -533,12 +537,30 @@ export default function OfflinePlayPage() {
     );
   }
 
+  const showHistory = match.showHistory !== false;
+  const historyMessages = match.moves.map((mv) => {
+    const player = match.players.find((p) => p.id === mv.playerId);
+    const isSingleHuman = match.mode === "bot" && !player?.isBot;
+    return {
+      id: mv.id,
+      turnSeq: mv.turnSeq,
+      word: mv.displayWord,
+      authorName: mv.authorName,
+      isOwn: isSingleHuman,
+      isBot: Boolean(player?.isBot),
+      isValid: mv.isValid,
+      isOffensive: mv.isOffensive,
+      isTimeout: mv.isTimeout,
+      scoreDelta: mv.scoreDelta,
+    };
+  });
+
   const feedbackStyles: Record<FeedbackTone, string> = {
     idle: "border-[var(--border)] bg-[var(--surface-subtle)]/70 text-[var(--text-body)]",
     correct: "border-[var(--success)]/35 bg-[var(--success-soft)] text-[var(--success)]",
     wrong: "border-[var(--danger)]/35 bg-[var(--danger-soft)] text-[var(--danger)]",
     offensive: "border-[var(--danger)]/60 bg-[var(--danger-soft)] text-[var(--danger)]",
-    penalty: "border-[var(--accent)]/60 bg-[var(--accent-soft)] text-[var(--accent-ink)] dark:text-[var(--accent)]",
+    penalty: "border-[var(--accent)]/60 bg-[var(--accent-soft)] text-[var(--accent-strong)]",
   };
   const FeedbackIcon =
     feedback.tone === "correct"
@@ -653,6 +675,12 @@ export default function OfflinePlayPage() {
                 <span className="truncate font-heading text-sm font-extrabold uppercase tracking-[0.04em]">
                   {activePlayer?.displayName}&apos;s Turn
                 </span>
+                {!showHistory && (
+                  <Badge variant="outline" className="shrink-0">
+                    <EyeOff className="h-3 w-3" aria-hidden="true" />
+                    History hidden
+                  </Badge>
+                )}
               </div>
               {timerEnabled ? (
                 <CountdownRing remaining={timeLeft} total={match.turnTimerSeconds} size={52} />
@@ -665,9 +693,14 @@ export default function OfflinePlayPage() {
               <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--text-muted)]">
                 Previous word
               </span>
-              <p className="mt-1.5 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 font-heading text-2xl font-extrabold uppercase tracking-[0.08em] sm:text-4xl">
+              <p className="mt-1.5 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 font-heading text-2xl font-bold uppercase tracking-[0.08em] sm:text-4xl">
                 {match.currentWord}
               </p>
+              <WordMeaningBn
+                word={match.currentWord}
+                variant="stage"
+                className="mt-2.5 max-w-md rounded-[8px] border border-[var(--border)] bg-[var(--surface)]/85 px-3 py-1.5"
+              />
               <div className="my-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.06em] text-[var(--primary)]">
                 <ArrowRight className="h-4 w-4 rotate-90" aria-hidden="true" />
                 <span>Start with</span>
@@ -732,6 +765,15 @@ export default function OfflinePlayPage() {
               </div>
             </form>
           </Card>
+
+          {showHistory && (
+            <WordHistoryChat
+              messages={historyMessages}
+              startingWord={match.startingWord}
+              maxHeightClass="max-h-[260px]"
+              className="lg:hidden"
+            />
+          )}
         </section>
 
         <aside className="hidden space-y-4 lg:col-span-4 lg:block">
@@ -770,27 +812,13 @@ export default function OfflinePlayPage() {
             </div>
           </Card>
 
-          <Card padding="sm">
-            <h2 className="mb-3 font-heading text-sm font-bold">Word Chain ({match.moves.length})</h2>
-            <ul className="max-h-[300px] space-y-2 overflow-y-auto pr-1">
-              {[...match.moves].reverse().map((mv) => (
-                <li
-                  key={mv.id}
-                  className="flex items-center justify-between rounded-[11px] border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs"
-                >
-                  <div>
-                    <p className={cn("font-bold", mv.isValid ? "uppercase text-[var(--text)]" : "text-[var(--danger)]")}>
-                      {mv.isOffensive ? REMOVED_WORD_LABEL : mv.displayWord}
-                    </p>
-                    <p className="text-[11px] text-[var(--text-muted)]">{mv.authorName}</p>
-                  </div>
-                  <span className={cn("font-bold tabular-nums", mv.scoreDelta > 0 ? "text-[var(--success)]" : "text-[var(--danger)]")}>
-                    {fmtDelta(mv.scoreDelta)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </Card>
+          {showHistory && (
+            <WordHistoryChat
+              messages={historyMessages}
+              startingWord={match.startingWord}
+              maxHeightClass="max-h-[360px]"
+            />
+          )}
         </aside>
       </main>
 

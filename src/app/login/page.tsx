@@ -138,14 +138,13 @@ function LoginContent() {
       {!googleConfigured && !errorInfo && (
         <div
           role="status"
-          className="mb-5 flex items-start gap-2.5 rounded-[12px] border border-[var(--accent)]/50 bg-[var(--accent-soft)]/70 p-3.5 text-xs text-[var(--accent-ink)] dark:text-[var(--accent)]"
+          className="mb-5 flex items-start gap-2.5 rounded-[12px] border border-[var(--accent)]/50 bg-[var(--accent-soft)]/70 p-3.5 text-xs text-[var(--text-body)]"
         >
-          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-strong)]" aria-hidden="true" />
           <div>
-            <p className="font-bold">Google OAuth setup pending</p>
+            <p className="font-bold text-[var(--text)]">Google sign-in unavailable right now</p>
             <p className="mt-0.5 leading-relaxed opacity-90">
-              Database &amp; auth routes are connected to MySQL &ldquo;word&rdquo;. Add your
-              Google Client ID &amp; Secret to enable live sign-in.
+              You can jump straight into Offline Multiplayer or Play With Bot without signing in.
             </p>
           </div>
         </div>

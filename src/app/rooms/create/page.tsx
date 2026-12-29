@@ -18,6 +18,7 @@ import { Button, buttonClassName } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/components/ui/toast";
+import { HistoryModeField } from "@/components/game/history-mode-field";
 import {
   ROOM_CAPACITY_MAX,
   ROOM_CAPACITY_MIN,
@@ -43,6 +44,7 @@ export default function CreateRoomPage() {
   const [timer, setTimer] = useState<0 | 15 | 20 | 30>(20);
   const [minLen, setMinLen] = useState<number>(3);
   const [lives, setLives] = useState<number>(3);
+  const [showHistory, setShowHistory] = useState<boolean>(true);
   const [maxPlayers, setMaxPlayers] = useState<number>(4);
   const [error, setError] = useState("");
   const [creating, setCreating] = useState(false);
@@ -76,6 +78,7 @@ export default function CreateRoomPage() {
         turnTimerSeconds: timer,
         minWordLength: minLen,
         livesPerPlayer: lives,
+        showHistory,
         maxPlayers,
       };
       if (roomName.trim().length >= 2) payload.name = roomName.trim();
@@ -174,7 +177,7 @@ export default function CreateRoomPage() {
                       className={cn(
                         "mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px]",
                         active
-                          ? "bg-[var(--primary)] text-white"
+                          ? "bg-[var(--primary)] text-[var(--primary-ink)]"
                           : "bg-[var(--surface-subtle)] text-[var(--text-body)]"
                       )}
                     >
@@ -411,6 +414,8 @@ export default function CreateRoomPage() {
             </div>
           </fieldset>
 
+          <HistoryModeField value={showHistory} onChange={setShowHistory} />
+
           {error && (
             <p
               role="alert"
@@ -427,6 +432,9 @@ export default function CreateRoomPage() {
                 {timer === 0 ? "Timer off" : `${timer}s turns`}
               </Badge>
               <Badge variant="yellow">Max {maxPlayers}</Badge>
+              <Badge variant={showHistory ? "green" : "outline"}>
+                {showHistory ? "Show history" : "Hide history"}
+              </Badge>
             </div>
             <Button
               type="submit"

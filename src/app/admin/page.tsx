@@ -423,7 +423,7 @@ export default function AdminDashboardPage() {
               className={cn(
                 "inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-[10px] px-3.5 py-2 text-sm font-semibold transition-colors",
                 active
-                  ? "bg-[var(--primary)] text-white"
+                  ? "bg-[var(--primary)] text-[var(--primary-ink)]"
                   : "text-[var(--text-body)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]"
               )}
             >

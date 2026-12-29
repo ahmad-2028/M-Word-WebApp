@@ -44,6 +44,7 @@ export interface ActiveOfflineMatch {
   turnTimerSeconds: number;
   minWordLength: number;
   passThePhone: boolean;
+  showHistory?: boolean;
   startingWord: string;
   currentWord: string;
   requiredLetter: string;
@@ -88,12 +89,12 @@ const DB_VERSION = 1;
 const ACTIVE_MATCH_KEY = "current";
 
 export const LOCAL_AVATAR_COLORS = [
-  "#315CEB",
-  "#23845D",
-  "#D88B1C",
-  "#C24B54",
-  "#266D8A",
-  "#6B4E9B",
+  "#1E2428",
+  "#216E50",
+  "#9A7432",
+  "#9E4246",
+  "#2D5F6F",
+  "#4A535B",
 ] as const;
 
 function openOfflineDb(): Promise<IDBDatabase> {

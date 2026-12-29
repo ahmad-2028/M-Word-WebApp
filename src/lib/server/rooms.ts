@@ -100,6 +100,7 @@ export const roomSettingsSchema = z
       .optional(),
     minWordLength: z.number().int().min(2).max(6).optional(),
     livesPerPlayer: z.number().int().min(1).max(5).optional(),
+    showHistory: z.boolean().optional(),
     maxPlayers: z
       .number()
       .int()
@@ -126,7 +127,7 @@ export async function finalizeCountdownIfReady(
 
     const [roomRows] = await conn.execute<RowDataPacket[]>(
       `SELECT id, code, status, active_match_id, word_target, turn_timer_seconds,
-              min_word_length, lives_per_player,
+              min_word_length, lives_per_player, show_history,
               (countdown_ends_at IS NOT NULL AND countdown_ends_at <= NOW(3)) AS countdown_done
        FROM game_rooms
        WHERE code = ?
@@ -176,10 +177,10 @@ export async function finalizeCountdownIfReady(
     await conn.execute(
       `INSERT INTO matches (
         id, room_id, room_code, status, word_target, turn_timer_seconds,
-        min_word_length, lives_per_player, starting_word, current_word,
+        min_word_length, lives_per_player, show_history, starting_word, current_word,
         required_letter, current_turn_user_id, turn_seq, turn_deadline_at
       ) VALUES (
-        ?, ?, ?, 'active', ?, ?, ?, ?, ?, ?, ?, ?, 1,
+        ?, ?, ?, 'active', ?, ?, ?, ?, ?, ?, ?, ?, ?, 1,
         CASE WHEN ? > 0 THEN NOW(3) + INTERVAL ? SECOND ELSE NULL END
       )`,
       [
@@ -190,6 +191,7 @@ export async function finalizeCountdownIfReady(
         timerSec,
         room.min_word_length,
         room.lives_per_player,
+        room.show_history === undefined ? 1 : Number(Boolean(room.show_history)),
         startingWord,
         startingWord,
         requiredLetter,
@@ -237,7 +239,7 @@ export async function getRoomSnapshot(
       r.id, r.code, r.name, r.host_id, r.visibility, r.access_mode,
       r.password_hash IS NOT NULL AS has_password,
       r.status, r.word_target, r.turn_timer_seconds, r.min_word_length,
-      r.lives_per_player, r.max_players, r.version, r.countdown_ends_at,
+      r.lives_per_player, r.show_history, r.max_players, r.version, r.countdown_ends_at,
       GREATEST(0, COALESCE(TIMESTAMPDIFF(MICROSECOND, NOW(3), r.countdown_ends_at) DIV 1000, 0)) AS countdown_remaining_ms,
       r.active_match_id, r.expires_at, r.created_at,
       (r.expires_at <= NOW(3)) AS is_expired,
@@ -324,6 +326,7 @@ export async function getRoomSnapshot(
     turnTimerSeconds: Number(r.turn_timer_seconds),
     minWordLength: Number(r.min_word_length),
     livesPerPlayer: Number(r.lives_per_player),
+    showHistory: r.show_history === undefined ? true : Boolean(r.show_history),
     maxPlayers: Number(r.max_players),
     playerCount: players.length,
     version: Number(r.version),

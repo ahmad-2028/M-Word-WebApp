@@ -19,6 +19,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Button, buttonClassName } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
 import { useAuth } from "@/components/auth/auth-provider";
+import { WordMeaningBn } from "@/components/game/word-meaning-bn";
 import { cn } from "@/lib/cn";
 
 interface OnlineResultData {
@@ -199,19 +200,26 @@ function MatchResultsInner() {
               <span
                 key={mv.id}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-[10px] border px-3 py-1.5 text-xs font-bold",
+                  "inline-flex flex-col rounded-[10px] border px-3 py-2 text-xs",
                   mv.isOffensive
                     ? "border-[var(--danger)]/40 bg-[var(--danger-soft)] text-[var(--danger)]"
                     : mv.isValid
-                      ? "border-[var(--border)] bg-[var(--bg)] text-[var(--text)] uppercase"
-                      : "border-[var(--accent)]/40 bg-[var(--accent-soft)]/50 text-[var(--accent-ink)] dark:text-[var(--accent)]"
+                      ? "border-[var(--border)] bg-[var(--bg)] text-[var(--text)]"
+                      : "border-[var(--accent)]/40 bg-[var(--accent-soft)]/50 text-[var(--accent-strong)]"
                 )}
               >
-                {mv.isOffensive && <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />}
-                <span>{mv.isOffensive ? REMOVED_WORD_LABEL : mv.displayWord}</span>
-                <span className="tabular-nums opacity-80">
-                  {mv.scoreDelta > 0 ? `+${fmt(mv.scoreDelta)}` : fmt(mv.scoreDelta)}
+                <span className="inline-flex items-center gap-1.5 font-bold">
+                  {mv.isOffensive && <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />}
+                  <span className={mv.isValid ? "uppercase" : ""}>
+                    {mv.isOffensive ? REMOVED_WORD_LABEL : mv.displayWord}
+                  </span>
+                  <span className="tabular-nums opacity-75">
+                    {mv.scoreDelta > 0 ? `+${fmt(mv.scoreDelta)}` : fmt(mv.scoreDelta)}
+                  </span>
                 </span>
+                {mv.isValid && !mv.isOffensive && (
+                  <WordMeaningBn word={mv.displayWord} variant="inline" className="mt-0.5" />
+                )}
               </span>
             ))}
           </div>
@@ -294,8 +302,14 @@ function MatchResultsInner() {
           <CardTitle className="mb-3 text-base">Accepted Words</CardTitle>
           <div className="flex flex-wrap gap-2">
             {words.map((w, idx) => (
-              <span key={`${w}-${idx}`} className="rounded-[10px] border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 font-heading text-xs font-bold uppercase text-[var(--text)]">
-                {idx + 1}. {w}
+              <span
+                key={`${w}-${idx}`}
+                className="inline-flex flex-col rounded-[10px] border border-[var(--border)] bg-[var(--bg)] px-3 py-2"
+              >
+                <span className="font-heading text-xs font-bold uppercase text-[var(--text)]">
+                  {idx + 1}. {w}
+                </span>
+                <WordMeaningBn word={w} variant="inline" className="mt-0.5" />
               </span>
             ))}
           </div>

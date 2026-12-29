@@ -8,8 +8,10 @@ import {
   Check,
   Clock,
   Copy,
+  EyeOff,
   KeyRound,
   LogOut,
+  MessageSquareText,
   Play,
   Settings,
   Shield,
@@ -31,6 +33,7 @@ import { Modal } from "@/components/ui/modal";
 import { EmptyState } from "@/components/ui/empty-state";
 import { useToast } from "@/components/ui/toast";
 import { useAuth } from "@/components/auth/auth-provider";
+import { HistoryModeField } from "@/components/game/history-mode-field";
 import {
   WORD_TARGET_MAX,
   WORD_TARGET_MIN,
@@ -66,6 +69,7 @@ function RoomLobbyInner() {
   const [draftTarget, setDraftTarget] = useState(50);
   const [draftTimer, setDraftTimer] = useState<0 | 15 | 20 | 30>(20);
   const [draftCap, setDraftCap] = useState(4);
+  const [draftShowHistory, setDraftShowHistory] = useState(true);
 
   // Invite friends modal
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -307,6 +311,7 @@ function RoomLobbyInner() {
     setDraftTarget(room.wordTarget);
     setDraftTimer((room.turnTimerSeconds as 0 | 15 | 20 | 30) ?? 20);
     setDraftCap(room.maxPlayers);
+    setDraftShowHistory(room.showHistory ?? true);
     setSettingsOpen(true);
   };
 
@@ -322,6 +327,7 @@ function RoomLobbyInner() {
           wordTarget: draftTarget,
           turnTimerSeconds: draftTimer,
           maxPlayers: draftCap,
+          showHistory: draftShowHistory,
         }),
       });
       const json = (await res.json()) as {
@@ -765,6 +771,19 @@ function RoomLobbyInner() {
                   {room.maxPlayers} players
                 </dd>
               </div>
+              <div className="flex items-center justify-between">
+                <dt className="flex items-center gap-2 text-[var(--text-muted)]">
+                  {room.showHistory === false ? (
+                    <EyeOff className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <MessageSquareText className="h-4 w-4" aria-hidden="true" />
+                  )}
+                  Word History
+                </dt>
+                <dd className="font-semibold text-[var(--text)]">
+                  {room.showHistory === false ? "Hide history" : "Show history"}
+                </dd>
+              </div>
             </dl>
           </Card>
         </div>
@@ -857,6 +876,11 @@ function RoomLobbyInner() {
             max={8}
             value={String(draftCap)}
             onChange={(e) => setDraftCap(Number(e.target.value))}
+          />
+          <HistoryModeField
+            value={draftShowHistory}
+            onChange={setDraftShowHistory}
+            compact
           />
         </div>
       </Modal>

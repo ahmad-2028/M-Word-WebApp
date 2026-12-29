@@ -70,7 +70,7 @@ export function PwaManager() {
       {offline && (
         <div
           role="status"
-          className="pointer-events-auto inline-flex items-center gap-2 rounded-[12px] border border-[var(--accent)]/60 bg-[var(--accent-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-ink)] shadow-md dark:text-[var(--accent)]"
+          className="pointer-events-auto inline-flex items-center gap-2 rounded-[10px] border border-[var(--accent)]/60 bg-[var(--accent-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-strong)] shadow-md"
         >
           <WifiOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>You&apos;re offline — Local Multiplayer &amp; Bot modes stay playable.</span>

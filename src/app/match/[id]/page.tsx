@@ -18,6 +18,7 @@ import {
   Bot,
   CheckCircle2,
   CornerDownLeft,
+  EyeOff,
   Flag,
   Flame,
   Pause,
@@ -47,6 +48,8 @@ import { LetterTile } from "@/components/ui/letter-tile";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { Modal } from "@/components/ui/modal";
 import { CountdownRing } from "@/components/game/countdown-ring";
+import { WordMeaningBn } from "@/components/game/word-meaning-bn";
+import { WordHistoryChat } from "@/components/game/word-history-chat";
 import { useAuth } from "@/components/auth/auth-provider";
 import { cn } from "@/lib/cn";
 
@@ -108,6 +111,7 @@ interface OnlineMatchSnapshot {
   successfulWordCount: number;
   turnTimerSeconds: number;
   minWordLength: number;
+  showHistory?: boolean;
   startingWord: string;
   currentWord: string;
   requiredLetter: string;
@@ -420,6 +424,18 @@ function OnlineMatchView({ matchId }: { matchId: string }) {
   }
 
   const activePlayer = match.players.find((p) => p.userId === match.currentTurnUserId);
+  const showHistory = match.showHistory !== false;
+  const historyMessages = match.moves.map((mv) => ({
+    id: mv.id,
+    turnSeq: mv.turnSeq,
+    word: mv.displayWord,
+    authorName: mv.authorName,
+    isOwn: mv.userId === profile?.userId,
+    isValid: mv.isValid,
+    isOffensive: mv.isOffensive,
+    isTimeout: mv.isTimeout,
+    scoreDelta: mv.scoreDelta,
+  }));
   const firstCharMatches =
     input.trim().length > 0 && input.trim()[0].toUpperCase() === match.requiredLetter;
   const firstCharWrong =
@@ -430,7 +446,7 @@ function OnlineMatchView({ matchId }: { matchId: string }) {
     correct: "border-[var(--success)]/35 bg-[var(--success-soft)] text-[var(--success)]",
     wrong: "border-[var(--danger)]/35 bg-[var(--danger-soft)] text-[var(--danger)]",
     offensive: "border-[var(--danger)]/60 bg-[var(--danger-soft)] text-[var(--danger)]",
-    penalty: "border-[var(--accent)]/60 bg-[var(--accent-soft)] text-[var(--accent-ink)] dark:text-[var(--accent)]",
+    penalty: "border-[var(--accent)]/60 bg-[var(--accent-soft)] text-[var(--accent-strong)]",
   };
 
   const FeedbackIcon =
@@ -543,6 +559,12 @@ function OnlineMatchView({ matchId }: { matchId: string }) {
                 <span className="truncate font-heading text-sm font-extrabold uppercase tracking-[0.04em] text-[var(--text)] sm:text-[15px]">
                   {match.isMyTurn ? "Your Turn" : `${activePlayer?.displayName ?? "Opponent"}'s Turn`}
                 </span>
+                {!showHistory && (
+                  <Badge variant="outline" className="shrink-0">
+                    <EyeOff className="h-3 w-3" aria-hidden="true" />
+                    History hidden
+                  </Badge>
+                )}
               </div>
 
               <div className="flex items-center gap-3">
@@ -578,6 +600,11 @@ function OnlineMatchView({ matchId }: { matchId: string }) {
                 <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 shadow-xs">
                   <HighlightedWord word={match.currentWord} size="lg" />
                 </div>
+                <WordMeaningBn
+                  word={match.currentWord}
+                  variant="stage"
+                  className="mt-1 max-w-md rounded-[8px] border border-[var(--border)] bg-[var(--surface)]/85 px-3 py-1.5"
+                />
               </div>
 
               <div className="my-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.06em] text-[var(--primary)]">
@@ -665,6 +692,15 @@ function OnlineMatchView({ matchId }: { matchId: string }) {
               </div>
             </form>
           </Card>
+
+          {showHistory && (
+            <WordHistoryChat
+              messages={historyMessages}
+              startingWord={match.startingWord}
+              maxHeightClass="max-h-[260px]"
+              className="lg:hidden"
+            />
+          )}
         </section>
 
         {/* Desktop right rail */}
@@ -714,48 +750,13 @@ function OnlineMatchView({ matchId }: { matchId: string }) {
             </div>
           </Card>
 
-          <Card padding="sm">
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="font-heading text-sm font-bold text-[var(--text)]">Match History</h2>
-              <Badge variant="neutral">{match.moves.length} turns</Badge>
-            </div>
-            <ul className="max-h-[340px] space-y-2 overflow-y-auto pr-1">
-              {[...match.moves].reverse().map((mv) => (
-                <li
-                  key={mv.id}
-                  className={cn(
-                    "flex items-center justify-between rounded-[11px] border px-3 py-2.5",
-                    mv.isOffensive
-                      ? "border-[var(--danger)]/40 bg-[var(--danger-soft)]/60"
-                      : mv.isValid
-                        ? "border-[var(--border)] bg-[var(--bg)]"
-                        : "border-[var(--accent)]/40 bg-[var(--accent-soft)]/40"
-                  )}
-                >
-                  <div className="min-w-0">
-                    {mv.isValid ? (
-                      <HighlightedWord word={mv.displayWord} size="sm" />
-                    ) : (
-                      <span className="text-xs font-bold text-[var(--danger)]">
-                        {mv.isOffensive ? REMOVED_WORD_LABEL : mv.displayWord}
-                      </span>
-                    )}
-                    <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
-                      #{mv.turnSeq} · {mv.authorName}
-                    </p>
-                  </div>
-                  <span
-                    className={cn(
-                      "text-xs font-bold tabular-nums",
-                      mv.scoreDelta > 0 ? "text-[var(--success)]" : "text-[var(--danger)]"
-                    )}
-                  >
-                    {formatDelta(mv.scoreDelta)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </Card>
+          {showHistory && (
+            <WordHistoryChat
+              messages={historyMessages}
+              startingWord={match.startingWord}
+              maxHeightClass="max-h-[380px]"
+            />
+          )}
         </aside>
       </main>
 
@@ -826,6 +827,7 @@ function PracticeMatchView() {
   const targetWords = Math.max(5, Number(search.get("target") ?? "25") || 25);
   const timerTotal = Number(search.get("timer") ?? "20") || 20;
   const isUntimed = search.get("timer") === "0";
+  const showHistory = search.get("history") !== "hide";
   const minLength = Math.max(2, Number(search.get("len") ?? "2") || 2);
 
   const [dictionary, setDictionary] = useState<WordDictionary | null>(null);
@@ -1181,13 +1183,27 @@ function PracticeMatchView() {
   const firstCharWrong =
     input.trim().length > 0 && input.trim()[0].toUpperCase() !== requiredLetter;
   const isYourTurn = turn === "you";
+  const practiceHistoryMessages = chain
+    .filter((item) => item.by !== "starter")
+    .map((item) => ({
+      id: item.id,
+      turnSeq: item.id,
+      word: item.word,
+      authorName: item.authorName,
+      isOwn: item.by === "you",
+      isBot: isBotMode && item.by === "opponent",
+      isValid: item.isValid,
+      isOffensive: item.isOffensive,
+      isTimeout: item.isTimeout,
+      scoreDelta: item.delta,
+    }));
 
   const feedbackStyles: Record<FeedbackTone, string> = {
     idle: "border-[var(--border)] bg-[var(--surface-subtle)]/70 text-[var(--text-body)]",
     correct: "border-[var(--success)]/35 bg-[var(--success-soft)] text-[var(--success)]",
     wrong: "border-[var(--danger)]/35 bg-[var(--danger-soft)] text-[var(--danger)]",
     offensive: "border-[var(--danger)]/60 bg-[var(--danger-soft)] text-[var(--danger)]",
-    penalty: "border-[var(--accent)]/60 bg-[var(--accent-soft)] text-[var(--accent-ink)] dark:text-[var(--accent)]",
+    penalty: "border-[var(--accent)]/60 bg-[var(--accent-soft)] text-[var(--accent-strong)]",
   };
 
   const FeedbackIcon =
@@ -1303,6 +1319,12 @@ function PracticeMatchView() {
                 <span className="truncate font-heading text-sm font-extrabold uppercase tracking-[0.04em] text-[var(--text)] sm:text-[15px]">
                   {isYourTurn ? "Your Turn" : `${opponentLabel}'s Turn`}
                 </span>
+                {!showHistory && (
+                  <Badge variant="outline" className="shrink-0">
+                    <EyeOff className="h-3 w-3" aria-hidden="true" />
+                    History hidden
+                  </Badge>
+                )}
                 {streak >= 2 && (
                   <Badge variant="yellow" className="hidden sm:inline-flex">
                     <Flame className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1335,6 +1357,11 @@ function PracticeMatchView() {
                 <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 shadow-xs">
                   <HighlightedWord word={currentWord} size="lg" />
                 </div>
+                <WordMeaningBn
+                  word={currentWord}
+                  variant="stage"
+                  className="mt-1 max-w-md rounded-[8px] border border-[var(--border)] bg-[var(--surface)]/85 px-3 py-1.5"
+                />
               </div>
 
               <div className="my-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.06em] text-[var(--primary)]">
@@ -1428,6 +1455,15 @@ function PracticeMatchView() {
               </div>
             </form>
           </Card>
+
+          {showHistory && (
+            <WordHistoryChat
+              messages={practiceHistoryMessages}
+              startingWord={chain[0]?.word}
+              maxHeightClass="max-h-[260px]"
+              className="lg:hidden"
+            />
+          )}
         </section>
 
         <aside className="hidden space-y-4 lg:col-span-4 lg:block" aria-label="Scoreboard and word history">
@@ -1475,47 +1511,13 @@ function PracticeMatchView() {
             </div>
           </Card>
 
-          <Card padding="sm">
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="font-heading text-sm font-bold text-[var(--text)]">Word Chain</h2>
-              <Badge variant="neutral">
-                {chain.length} {chain.length === 1 ? "word" : "words"}
-              </Badge>
-            </div>
-            <ul className="max-h-[320px] space-y-2 overflow-y-auto pr-1">
-              {[...chain].reverse().map((item) => (
-                <li
-                  key={item.id}
-                  className={cn(
-                    "flex items-center justify-between rounded-[11px] border px-3 py-2.5",
-                    item.isOffensive
-                      ? "border-[var(--danger)]/40 bg-[var(--danger-soft)]/60"
-                      : item.isValid
-                        ? "border-[var(--border)] bg-[var(--bg)]"
-                        : "border-[var(--accent)]/40 bg-[var(--accent-soft)]/40"
-                  )}
-                >
-                  <div className="min-w-0">
-                    {item.by === "starter" || item.isValid ? (
-                      <HighlightedWord word={item.word} size="sm" />
-                    ) : (
-                      <span className="text-xs font-bold text-[var(--danger)]">
-                        {item.isOffensive ? REMOVED_WORD_LABEL : item.word}
-                      </span>
-                    )}
-                    <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">{item.authorName}</p>
-                  </div>
-                  {item.by === "starter" ? (
-                    <Badge variant="outline">Start</Badge>
-                  ) : (
-                    <span className={cn("text-xs font-bold tabular-nums", item.delta > 0 ? "text-[var(--success)]" : "text-[var(--danger)]")}>
-                      {formatDelta(item.delta)}
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </Card>
+          {showHistory && (
+            <WordHistoryChat
+              messages={practiceHistoryMessages}
+              startingWord={chain[0]?.word}
+              maxHeightClass="max-h-[360px]"
+            />
+          )}
         </aside>
       </main>
 

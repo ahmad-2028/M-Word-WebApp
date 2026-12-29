@@ -132,6 +132,10 @@ export async function PATCH(
       sets.push("lives_per_player = ?");
       values.push(d.livesPerPlayer);
     }
+    if (d.showHistory !== undefined) {
+      sets.push("show_history = ?");
+      values.push(d.showHistory ? 1 : 0);
+    }
     if (d.maxPlayers !== undefined) {
       sets.push("max_players = ?");
       values.push(d.maxPlayers);

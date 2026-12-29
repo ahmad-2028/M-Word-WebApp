@@ -1,16 +1,16 @@
 <div align="center">
 
-# M-Word (`W-Word-web`)
+# M-Word (`M-Word-web`)
 
 **One word leads to another.**
 
-A polished, production-ready multiplayer English word-chain game built with **Next.js 16**, **TypeScript**, **Tailwind CSS v4**, **MySQL 8.4**, and **Progressive Web App (PWA)** offline support.
+A polished, production-ready multiplayer English word-chain game with **Bengali pronunciation & meanings**, built with **Next.js 16**, **TypeScript**, **Tailwind CSS v4**, **MySQL 8.4**, and **Progressive Web App (PWA)** offline support.
 
-![Next.js](https://img.shields.io/badge/Next.js-16.5-1D2735?style=flat-square&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-315CEB?style=flat-square&logo=typescript&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-16.5-1E2428?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-1E2428?style=flat-square&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-8.4-23845D?style=flat-square&logo=mysql&logoColor=white)
-![PWA](https://img.shields.io/badge/PWA-Offline_Ready-F2BD52?style=flat-square)
+![MySQL](https://img.shields.io/badge/MySQL-8.4-216E50?style=flat-square&logo=mysql&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-Offline_Ready-9A7432?style=flat-square)
 
 </div>
 
@@ -22,7 +22,7 @@ In **M-Word**, players race to build a chain of valid English words where each w
 
 > `APPLE` → **`E`**`LEPHAN`**`T`** → **`T`**`IGE`**`R`** → **`R`**`ABBI`**`T`**
 
-Play live with friends online, pass a single device locally, or challenge **Easy / Medium / Hard** deterministic bots completely offline — backed by a curated **274,134-word** English dictionary shared identically across server and client.
+Play live with friends online, pass a single device locally, or challenge **Easy / Medium / Hard** deterministic bots completely offline — backed by a curated **274,134-word** English dictionary shared identically across server and client, with **Bengali pronunciation (`উচ্চারণ`) and meaning (`অর্থ`)** shown as you play.
 
 ---
 
@@ -30,12 +30,20 @@ Play live with friends online, pass a single device locally, or challenge **Easy
 
 ### Multiplayer & Rooms
 - **Real-time online lobbies** synced over Server-Sent Events (SSE) with 3-second start countdowns, fair randomized turn orders, ready toggles, disconnect/reconnect indicators, and graceful host ownership transfer.
-- **Flexible room rules**: private/public visibility, open / invite-only / salted-`scrypt` password access, `2–8` player capacity, configurable turn timer (`15s`, `20s`, `30s`, `Off`), and word targets (`25`, `50`, `100`, `200`, `300`, or custom `10–500`).
+- **Flexible room rules**: private/public visibility, open / invite-only / salted-`scrypt` password access, `2–8` player capacity, configurable turn timer (`15s`, `20s`, `30s`, `Off`), minimum word length, lives per player, and word targets (`25`, `50`, `100`, `200`, `300`, or custom `10–500`).
+- **Word History Visibility (`Show history` / `Hide history`)**: choose during online room creation (and editable by the host in the lobby settings modal) or offline match setup:
+  - **Show history**: displays previous played words chronologically in a **chat-style scrolling feed** (`WordHistoryChat`) with sender alignment (your words on the right, opponents/bots on the left), brass-highlighted ending letters, score deltas, and Bengali pronunciation & meanings on both mobile and desktop.
+  - **Hide history**: hides earlier words during active play on both mobile and desktop, displaying only the current word and a subtle `History hidden` badge. On online matches, earlier moves are also withheld from active-match API snapshots until the match completes.
 - **Quick Match matchmaking** that joins the best open public waiting lobby or creates a fresh one atomically.
+
+### Learn As You Play (Bengali Pronunciation & Meanings)
+- Live **`WordMeaningBn`** annotations beneath the active word, pass-the-phone screen, chat history bubbles, and match results chips.
+- Powered by a curated local glossary + phonetic English-to-Bengali transliteration engine (`src/lib/bn-glossary.ts`).
+- Server-backed `GET /api/v1/dictionary/bn?word=...` endpoint with an in-memory cache and graceful MyMemory translation API fallback (strict timeout, never blocks gameplay or breaks offline play).
 
 ### Core Word-Chain Engine & Anti-Cheat
 - Pure, zero-dependency game engine in `src/core/game-engine/` shared across online validation, offline play, and future Android clients.
-- **Strict validation rules**: offensive-word filter runs **first** (with normalization for mixed case, separators, leetspeak, and repeated characters, without false positives on benign words like `class`, `assassin`, or `classic`), alphabet-only A–Z check, minimum 2 letters, required starting letter, no duplicates in the same match, and full dictionary lookup.
+- **Strict validation rules**: offensive-word filter runs **first** (with normalization for mixed case, separators, leetspeak, and repeated characters, without false positives on benign words like `class`, `assassin`, or `classic`), alphabet-only A–Z check, minimum letter length, required starting letter, no duplicates in the same match, and full dictionary lookup.
 - **Exact decimal & negative scoring**:
   - Valid word: **`+1`** (only valid words advance the match counter)
   - Invalid word / misspelling / repeat / wrong start / timeout: **`-0.5`**
@@ -44,7 +52,7 @@ Play live with friends online, pass a single device locally, or challenge **Easy
 
 ### Offline Mode & Local Bots
 - Works **without Google login or internet** after caching the SHA-256-verified dictionary in **IndexedDB**.
-- **Same-Device Local Multiplayer**: `2–6` players, custom names & avatar colors, and optional **pass-the-phone** handoff screens.
+- **Same-Device Local Multiplayer**: `2–6` players, custom names & editorial avatar colors, optional **pass-the-phone** handoff screens, and **Show history / Hide history** option.
 - **Deterministic Local Bots (`Easy`, `Medium`, `Hard`)**: zero external AI APIs required; every bot move obeys the exact same dictionary, duplicate, and offensive-word rules as humans.
 - Interrupted match checkpointing & reload recovery, strictly isolated in IndexedDB (never sent to the online database).
 
@@ -55,7 +63,8 @@ Play live with friends online, pass a single device locally, or challenge **Easy
 - **Protected Super Admin Panel (`/admin`)**: live KPI stats, user search & suspend/reactivate (immediate session revocation), live game monitoring, dynamic DB-backed moderation word list, player reports queue, suspicious activity view, username management, and immutable `admin_audit_logs`.
 
 ### UI/UX & PWA
-- Light & crafted slate-ink Dark themes (`System` / `Light` / `Dark`) powered by `Manrope` and `Inter`.
+- **Warm editorial design system**: Ivory/Charcoal/Brass light & dark themes (`#F5F4EF` light / `#121518` dark, `System` / `Light` / `Dark`) powered by **`Newsreader`** (editorial serif display), **`DM Sans`** (UI body), and **`Noto Sans Bengali`** (Bengali script).
+- **Custom brand identity & icons**: theme-aware M-Word mark and wordmark artwork (`public/images/logo-mark-{light,dark}.png`, `logo-wordmark-{light,dark}.png`), refreshed `favicon.ico`, `favicon-32.png`, Apple touch icon, and PWA icons.
 - Responsive from small Android phones (`360px`) through desktop (`1280px+`) with sticky thumb-zone mobile input docks.
 - Installable **PWA** (`manifest.webmanifest`, PNG icons, maskable icon, and `sw.js` with network-only `/api/*`, cache-first static assets/dictionary, and offline fallback).
 
@@ -64,11 +73,12 @@ Play live with friends online, pass a single device locally, or challenge **Easy
 ## Project Structure
 
 ```text
-├── db/migrations/          # Ordered MySQL 8.4 schema migrations (001..006)
+├── db/migrations/          # Ordered MySQL 8.4 schema migrations (001..007)
 ├── docs/                   # API, DB schema, deployment, dictionary license & Android docs
 ├── public/
 │   ├── data/               # Built 274k-word dictionary & SHA-256 metadata
-│   ├── icons/              # PWA & Apple touch icons
+│   ├── icons/              # PWA, favicon-32 & Apple touch icons
+│   ├── images/             # Theme-aware M-Word logo marks, wordmarks & OG artwork
 │   ├── manifest.webmanifest
 │   └── sw.js               # Service Worker (offline shell + dictionary cache)
 ├── scripts/
@@ -77,10 +87,15 @@ Play live with friends online, pass a single device locally, or challenge **Easy
 │   ├── generate-icons.mjs
 │   └── test-phase*.mjs     # Automated DB, API, engine, bot & QA suites
 └── src/
-    ├── app/                # Next.js App Router pages + /api/v1/* handlers
-    ├── components/         # Reusable design-system UI, layout, auth & PWA components
+    ├── app/                # Next.js App Router pages + /api/v1/* handlers (incl. /dictionary/bn)
+    ├── components/
+    │   ├── game/           # Countdown ring, WordMeaningBn, WordHistoryChat, HistoryModeField
+    │   ├── layout/         # AppShell & PageHeader
+    │   ├── auth/           # Auth provider & profile bar
+    │   ├── pwa/            # Service worker / install manager
+    │   └── ui/             # Reusable warm-editorial design-system primitives
     ├── core/game-engine/   # Pure reusable word-chain engine, scoring, filter & bot AI
-    ├── lib/                # Client IndexedDB helpers & server-only DB/auth/social modules
+    ├── lib/                # Client IndexedDB helpers, bn-glossary & server-only DB/auth modules
     └── proxy.ts            # Next.js 16 route protection proxy
 ```
 
@@ -161,6 +176,7 @@ See [.env.example](.env.example):
 - Public profile views never expose emails, roles, or private preference toggles.
 - Super Admin routes enforce server-side `role === 'admin'` checks on every request with immutable audit logging.
 - Core game mutations run inside row-locked MySQL transactions; clients cannot forge scores, turns, or roles.
+- When `Hide history` is selected for an online match, earlier moves are withheld from active-match API snapshots until the match completes.
 
 ---
 

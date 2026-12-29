@@ -39,6 +39,7 @@ export interface RoomSnapshot {
   turnTimerSeconds: number;
   minWordLength: number;
   livesPerPlayer: number;
+  showHistory: boolean;
   maxPlayers: number;
   playerCount: number;
   version: number;
@@ -69,6 +70,7 @@ export interface PublicRoomListItem {
   turnTimerSeconds: number;
   minWordLength: number;
   livesPerPlayer: number;
+  showHistory: boolean;
   maxPlayers: number;
   playerCount: number;
   expiresAt: string;

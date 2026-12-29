@@ -41,7 +41,7 @@ const toneStyle: Record<ToastTone, { border: string; icon: string; Icon: typeof 
   },
   warning: {
     border: "border-[var(--accent)]/50",
-    icon: "text-[#B57B05] dark:text-[var(--accent)]",
+    icon: "text-[var(--accent-strong)]",
     Icon: AlertCircle,
   },
   danger: {

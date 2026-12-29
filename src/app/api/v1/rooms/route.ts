@@ -28,6 +28,7 @@ function rowToListItem(r: RowDataPacket): PublicRoomListItem {
     turnTimerSeconds: Number(r.turn_timer_seconds),
     minWordLength: Number(r.min_word_length),
     livesPerPlayer: Number(r.lives_per_player),
+    showHistory: r.show_history === undefined ? true : Boolean(r.show_history),
     maxPlayers: Number(r.max_players),
     playerCount: Number(r.player_count ?? 0),
     expiresAt: new Date(r.expires_at).toISOString(),
@@ -116,6 +117,7 @@ export async function POST(req: NextRequest) {
   const turnTimerSeconds = d.turnTimerSeconds ?? 20;
   const minWordLength = d.minWordLength ?? 3;
   const livesPerPlayer = d.livesPerPlayer ?? 3;
+  const showHistory = d.showHistory ?? true;
   const maxPlayers = d.maxPlayers ?? 4;
 
   if (accessMode === "password" && (!d.password || d.password.trim().length < 4)) {
@@ -142,8 +144,8 @@ export async function POST(req: NextRequest) {
         `INSERT INTO game_rooms (
           id, code, host_id, name, visibility, access_mode, password_hash,
           status, word_target, turn_timer_seconds, min_word_length,
-          lives_per_player, max_players, version, expires_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, 'waiting', ?, ?, ?, ?, ?, 1, NOW(3) + INTERVAL ? HOUR)`,
+          lives_per_player, show_history, max_players, version, expires_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, 'waiting', ?, ?, ?, ?, ?, ?, 1, NOW(3) + INTERVAL ? HOUR)`,
         [
           roomId,
           code,
@@ -156,6 +158,7 @@ export async function POST(req: NextRequest) {
           turnTimerSeconds,
           minWordLength,
           livesPerPlayer,
+          showHistory ? 1 : 0,
           maxPlayers,
           ROOM_TTL_HOURS,
         ]
