@@ -9,8 +9,30 @@ export function getSessionCookieName(): string {
   return process.env.SESSION_COOKIE_NAME || DEFAULT_SESSION_COOKIE;
 }
 
+export function ensureHttpsInProduction(raw: string): string {
+  const trimmed = raw.trim().replace(/\/+$/, "");
+  if (process.env.NODE_ENV !== "production") return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    const isLocal =
+      parsed.hostname === "localhost" ||
+      parsed.hostname === "127.0.0.1" ||
+      parsed.hostname === "::1" ||
+      parsed.hostname === "[::1]";
+    if (!isLocal && parsed.protocol === "http:") {
+      parsed.protocol = "https:";
+      return parsed.toString().replace(/\/+$/, "");
+    }
+    return trimmed;
+  } catch {
+    return trimmed;
+  }
+}
+
 export function getAppOrigin(): string {
-  return (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").replace(/\/+$/, "");
+  return ensureHttpsInProduction(
+    process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
+  );
 }
 
 export function apiError(
@@ -54,7 +76,19 @@ export function verifyCsrfOrigin(req: NextRequest): boolean {
   try {
     const reqOrigin = new URL(origin).origin;
     const hostOrigin = new URL(req.url).origin;
-    return reqOrigin === expected || reqOrigin === hostOrigin;
+    const forwardedProto = req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+    const forwardedHost =
+      req.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
+      req.headers.get("host")?.trim();
+    const forwardedOrigin =
+      forwardedProto && forwardedHost
+        ? `${forwardedProto}://${forwardedHost}`
+        : null;
+    return (
+      reqOrigin === expected ||
+      reqOrigin === hostOrigin ||
+      (forwardedOrigin !== null && reqOrigin === forwardedOrigin)
+    );
   } catch {
     return false;
   }

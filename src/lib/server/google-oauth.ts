@@ -2,7 +2,11 @@ import crypto from "node:crypto";
 import type { RowDataPacket } from "mysql2/promise";
 import { getDbPool } from "@/lib/server/db";
 import { hashToken } from "@/lib/server/session";
-import { getAppOrigin, sanitizeNextPath } from "@/lib/server/security";
+import {
+  ensureHttpsInProduction,
+  getAppOrigin,
+  sanitizeNextPath,
+} from "@/lib/server/security";
 import { insertProfileWithUniqueUid } from "@/lib/server/uid";
 
 const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
@@ -12,9 +16,10 @@ const GOOGLE_USERINFO_URL = "https://openidconnect.googleapis.com/v1/userinfo";
 export function getGoogleConfig() {
   const clientId = process.env.GOOGLE_CLIENT_ID?.trim() || "";
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim() || "";
-  const redirectUri =
+  const redirectUri = ensureHttpsInProduction(
     process.env.GOOGLE_REDIRECT_URI?.trim() ||
-    `${getAppOrigin()}/api/v1/auth/google/callback`;
+      `${getAppOrigin()}/api/v1/auth/google/callback`
+  );
 
   return {
     clientId,
