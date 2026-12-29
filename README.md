@@ -1,6 +1,6 @@
 <div align="center">
 
-# M-Word (`M-Word-web`)
+# M-Word (`M-Word-WebApp`)
 
 **One word leads to another.**
 
