@@ -271,10 +271,10 @@ export function AppShell({
       </main>
 
       {/* Clean editorial footer (without Sign in, Settings, or Admin links) */}
-      <footer className="hidden border-t border-[var(--border)] bg-[var(--surface)]/50 md:block">
+      <footer className="border-t border-[var(--border)] bg-[var(--surface)]/50 pb-20 md:pb-0">
         <div
           className={cn(
-            "mx-auto flex w-full flex-wrap items-center justify-between gap-4 px-6 py-5 text-xs text-[var(--text-muted)]",
+            "mx-auto flex w-full flex-wrap items-center justify-between gap-4 px-4 py-4 text-xs text-[var(--text-muted)] sm:px-6 md:py-5",
             maxWidthClass
           )}
         >
@@ -288,18 +288,39 @@ export function AppShell({
               One word leads to another.
             </p>
           </div>
-          <nav aria-label="Footer navigation" className="flex items-center gap-6 font-medium">
-            <Link href="/dashboard" className="transition-colors hover:text-[var(--text)]">
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium"
+          >
+            <Link
+              href="/dashboard"
+              className="hidden transition-colors hover:text-[var(--text)] md:inline"
+            >
               Play
             </Link>
-            <Link href="/offline" className="transition-colors hover:text-[var(--text)]">
+            <Link
+              href="/offline"
+              className="hidden transition-colors hover:text-[var(--text)] md:inline"
+            >
               Offline &amp; Bot
             </Link>
-            <Link href="/rooms/join" className="transition-colors hover:text-[var(--text)]">
+            <Link
+              href="/rooms/join"
+              className="hidden transition-colors hover:text-[var(--text)] md:inline"
+            >
               Online Rooms
             </Link>
-            <Link href="/friends" className="transition-colors hover:text-[var(--text)]">
+            <Link
+              href="/friends"
+              className="hidden transition-colors hover:text-[var(--text)] md:inline"
+            >
               Friends
+            </Link>
+            <Link href="/privacy" className="transition-colors hover:text-[var(--text)]">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="transition-colors hover:text-[var(--text)]">
+              Terms of Service
             </Link>
           </nav>
         </div>

@@ -203,6 +203,24 @@ function LoginContent() {
           </span>
         </p>
       </div>
+
+      <p className="mt-5 text-center text-xs leading-relaxed text-[var(--text-muted)]">
+        By continuing, you agree to our{" "}
+        <Link
+          href="/terms"
+          className="font-semibold text-[var(--text)] underline underline-offset-2 hover:text-[var(--primary)]"
+        >
+          Terms of Service
+        </Link>{" "}
+        and{" "}
+        <Link
+          href="/privacy"
+          className="font-semibold text-[var(--text)] underline underline-offset-2 hover:text-[var(--primary)]"
+        >
+          Privacy Policy
+        </Link>
+        .
+      </p>
     </Card>
   );
 }
