@@ -1,36 +1,169 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
+
+# M-Word (`W-Word-web`)
+
+**One word leads to another.**
+
+A polished, production-ready multiplayer English word-chain game built with **Next.js 16**, **TypeScript**, **Tailwind CSS v4**, **MySQL 8.4**, and **Progressive Web App (PWA)** offline support.
+
+![Next.js](https://img.shields.io/badge/Next.js-16.5-1D2735?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-315CEB?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.4-23845D?style=flat-square&logo=mysql&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-Offline_Ready-F2BD52?style=flat-square)
+
+</div>
+
+---
+
+## Overview
+
+In **M-Word**, players race to build a chain of valid English words where each word must start with the **last letter** of the previous accepted word:
+
+> `APPLE` → **`E`**`LEPHAN`**`T`** → **`T`**`IGE`**`R`** → **`R`**`ABBI`**`T`**
+
+Play live with friends online, pass a single device locally, or challenge **Easy / Medium / Hard** deterministic bots completely offline — backed by a curated **274,134-word** English dictionary shared identically across server and client.
+
+---
+
+## Key Features
+
+### Multiplayer & Rooms
+- **Real-time online lobbies** synced over Server-Sent Events (SSE) with 3-second start countdowns, fair randomized turn orders, ready toggles, disconnect/reconnect indicators, and graceful host ownership transfer.
+- **Flexible room rules**: private/public visibility, open / invite-only / salted-`scrypt` password access, `2–8` player capacity, configurable turn timer (`15s`, `20s`, `30s`, `Off`), and word targets (`25`, `50`, `100`, `200`, `300`, or custom `10–500`).
+- **Quick Match matchmaking** that joins the best open public waiting lobby or creates a fresh one atomically.
+
+### Core Word-Chain Engine & Anti-Cheat
+- Pure, zero-dependency game engine in `src/core/game-engine/` shared across online validation, offline play, and future Android clients.
+- **Strict validation rules**: offensive-word filter runs **first** (with normalization for mixed case, separators, leetspeak, and repeated characters, without false positives on benign words like `class`, `assassin`, or `classic`), alphabet-only A–Z check, minimum 2 letters, required starting letter, no duplicates in the same match, and full dictionary lookup.
+- **Exact decimal & negative scoring**:
+  - Valid word: **`+1`** (only valid words advance the match counter)
+  - Invalid word / misspelling / repeat / wrong start / timeout: **`-0.5`**
+  - Offensive / adult / abusive word: **`-2`** (hidden publicly as **`Removed word`**)
+- Row-locked (`FOR UPDATE`) MySQL transactions, `turn_seq` idempotency, server-side clock enforcement, score-event ledger (`match_score_events`), and auditable event logs (`match_events`).
+
+### Offline Mode & Local Bots
+- Works **without Google login or internet** after caching the SHA-256-verified dictionary in **IndexedDB**.
+- **Same-Device Local Multiplayer**: `2–6` players, custom names & avatar colors, and optional **pass-the-phone** handoff screens.
+- **Deterministic Local Bots (`Easy`, `Medium`, `Hard`)**: zero external AI APIs required; every bot move obeys the exact same dictionary, duplicate, and offensive-word rules as humans.
+- Interrupted match checkpointing & reload recovery, strictly isolated in IndexedDB (never sent to the online database).
+
+### Accounts, Social, Safety & Admin
+- **Google OAuth 2.0 PKCE (`S256`)** authentication with SHA-256-hashed HTTP-only sessions (web) and `Authorization: Bearer` token support (Android-ready).
+- **Unique 6-digit numeric UID** (leading zeros preserved), editable public display name, and **immutable-for-users username** (Super Admin editable only).
+- **Friends, Presence & Notifications**: exact UID lookup, duplicate/reverse/self request guards, 30s heartbeat presence with 75s stale-session offline TTL & `pagehide` beacon, game invitations with MySQL clock expiry, user blocking cascade, and per-category notification preferences.
+- **Protected Super Admin Panel (`/admin`)**: live KPI stats, user search & suspend/reactivate (immediate session revocation), live game monitoring, dynamic DB-backed moderation word list, player reports queue, suspicious activity view, username management, and immutable `admin_audit_logs`.
+
+### UI/UX & PWA
+- Light & crafted slate-ink Dark themes (`System` / `Light` / `Dark`) powered by `Manrope` and `Inter`.
+- Responsive from small Android phones (`360px`) through desktop (`1280px+`) with sticky thumb-zone mobile input docks.
+- Installable **PWA** (`manifest.webmanifest`, PNG icons, maskable icon, and `sw.js` with network-only `/api/*`, cache-first static assets/dictionary, and offline fallback).
+
+---
+
+## Project Structure
+
+```text
+├── db/migrations/          # Ordered MySQL 8.4 schema migrations (001..006)
+├── docs/                   # API, DB schema, deployment, dictionary license & Android docs
+├── public/
+│   ├── data/               # Built 274k-word dictionary & SHA-256 metadata
+│   ├── icons/              # PWA & Apple touch icons
+│   ├── manifest.webmanifest
+│   └── sw.js               # Service Worker (offline shell + dictionary cache)
+├── scripts/
+│   ├── build-dictionary.mjs
+│   ├── db-migrate.mjs
+│   ├── generate-icons.mjs
+│   └── test-phase*.mjs     # Automated DB, API, engine, bot & QA suites
+└── src/
+    ├── app/                # Next.js App Router pages + /api/v1/* handlers
+    ├── components/         # Reusable design-system UI, layout, auth & PWA components
+    ├── core/game-engine/   # Pure reusable word-chain engine, scoring, filter & bot AI
+    ├── lib/                # Client IndexedDB helpers & server-only DB/auth/social modules
+    └── proxy.ts            # Next.js 16 route protection proxy
+```
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- **Node.js** `22+` (see `.nvmrc`)
+- **MySQL** `8.4+` with an empty database named `word`
 
+### Local Setup
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. Configure environment variables
+cp .env.example .env.local
+# Edit .env.local with your MySQL credentials and Google OAuth 2.0 keys
+
+# 3. Apply database migrations
+npm run db:migrate
+
+# 4. (Optional) Rebuild the curated English dictionary & SHA-256 checksum
+npm run dict:build
+
+# 5. Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit `http://localhost:3000`. Check `GET /api/v1/health` to confirm database and dictionary readiness.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment Variables
+See [.env.example](.env.example):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Description |
+| :--- | :--- |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | MySQL 8.4 connection settings (default DB: `word`) |
+| `NEXT_PUBLIC_APP_URL` | Canonical origin (e.g. `http://localhost:3000`) |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | Google Cloud OAuth 2.0 Web credentials |
+| `SESSION_COOKIE_NAME`, `SESSION_TTL_DAYS` | Optional session configuration |
 
-## Learn More
+> **Promoting a Super Admin**: Sign in once with Google, then run directly in MySQL:
+> ```sql
+> UPDATE users SET role = 'admin' WHERE email = 'you@example.com';
+> ```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command | Action |
+| :--- | :--- |
+| `npm run dev` | Start Next.js development server |
+| `npm run build` | Build production bundle |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Run TypeScript strict type checking |
+| `npm run db:migrate` | Apply pending SQL migrations to MySQL |
+| `npm run dict:build` | Rebuild `public/data/dictionary-en-v1.txt` + SHA-256 |
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Documentation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [API Reference (`v1`)](docs/API_REFERENCE.md)
+- [Database Schema](docs/DATABASE_SCHEMA.md)
+- [Deployment Checklist](docs/DEPLOYMENT.md)
+- [Android Migration & Capacitor Guide](docs/ANDROID_MIGRATION.md)
+- [Dictionary Licensing](docs/DICTIONARY_LICENSE.md)
+
+---
+
+## Security Highlights
+
+- Real credentials (`.env.local`) are strictly gitignored and never bundled into client code.
+- Session tokens are stored **only as SHA-256 hashes**; room passwords use salted **`scrypt`** with timing-safe verification.
+- Public profile views never expose emails, roles, or private preference toggles.
+- Super Admin routes enforce server-side `role === 'admin'` checks on every request with immutable audit logging.
+- Core game mutations run inside row-locked MySQL transactions; clients cannot forge scores, turns, or roles.
+
+---
+
+## Dictionary & License
+
+The curated English wordlist is built from the MIT-licensed [`word-list`](https://github.com/sindresorhus/word-list) package (public-domain ENABLE1 / Letterpress-derived corpus). See [docs/DICTIONARY_LICENSE.md](docs/DICTIONARY_LICENSE.md) for full details.

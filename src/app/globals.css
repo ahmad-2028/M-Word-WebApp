@@ -1,26 +1,349 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* -------------------------------------------------------------------------- */
+/* M-Word Design System Tokens                                                */
+/* Light palette follows exact brand tokens; dark palette is hand-crafted.    */
+/* Uses native color-scheme + light-dark() with prefers-color-scheme fallback */
+/* -------------------------------------------------------------------------- */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  color-scheme: light dark;
+
+  /* Raw light palette */
+  --bg-light: #f6f7f4;
+  --surface-light: #ffffff;
+  --surface-subtle-light: #eef0ec;
+  --surface-hover-light: #f1f3f0;
+  --text-light: #1d2735;
+  --text-body-light: #3b4656;
+  --text-muted-light: #748091;
+  --primary-light: #315ceb;
+  --primary-hover-light: #254bd0;
+  --primary-soft-light: #eaf0ff;
+  --primary-ink-light: #ffffff;
+  --accent-light: #f2bd52;
+  --accent-soft-light: #fff6df;
+  --accent-ink-light: #3d2a00;
+  --success-light: #23845d;
+  --success-soft-light: #e6f4ee;
+  --danger-light: #d84f52;
+  --danger-soft-light: #fdecec;
+  --border-light: #e6e9ee;
+  --border-strong-light: #cfd5df;
+  --shadow-card-light: 0 1px 2px rgba(29, 39, 53, 0.04), 0 6px 18px rgba(29, 39, 53, 0.035);
+  --shadow-tile-light: 0 2px 0 rgba(29, 39, 53, 0.08), 0 10px 24px rgba(49, 92, 235, 0.14);
+
+  /* Raw dark palette (crafted slate-ink, not inverted) */
+  --bg-dark: #0f141d;
+  --surface-dark: #161d29;
+  --surface-subtle-dark: #1e2736;
+  --surface-hover-dark: #232e40;
+  --text-dark: #edf1f7;
+  --text-body-dark: #c5cedb;
+  --text-muted-dark: #93a0b4;
+  --primary-dark: #4a70f5;
+  --primary-hover-dark: #3b60e6;
+  --primary-soft-dark: #1a2848;
+  --primary-ink-dark: #ffffff;
+  --accent-dark: #f5c761;
+  --accent-soft-dark: #332912;
+  --accent-ink-dark: #261b02;
+  --success-dark: #3ab582;
+  --success-soft-dark: #122d24;
+  --danger-dark: #ef6a6d;
+  --danger-soft-dark: #33191d;
+  --border-dark: #253042;
+  --border-strong-dark: #35445c;
+  --shadow-card-dark: 0 1px 2px rgba(0, 0, 0, 0.28), 0 8px 24px rgba(0, 0, 0, 0.2);
+  --shadow-tile-dark: 0 3px 0 rgba(0, 0, 0, 0.35), 0 12px 28px rgba(74, 112, 245, 0.22);
+
+  /* Fallback defaults (browsers without light-dark) */
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-subtle: var(--surface-subtle-light);
+  --surface-hover: var(--surface-hover-light);
+  --text: var(--text-light);
+  --text-body: var(--text-body-light);
+  --text-muted: var(--text-muted-light);
+  --primary: var(--primary-light);
+  --primary-hover: var(--primary-hover-light);
+  --primary-soft: var(--primary-soft-light);
+  --primary-ink: var(--primary-ink-light);
+  --accent: var(--accent-light);
+  --accent-soft: var(--accent-soft-light);
+  --accent-ink: var(--accent-ink-light);
+  --success: var(--success-light);
+  --success-soft: var(--success-soft-light);
+  --danger: var(--danger-light);
+  --danger-soft: var(--danger-soft-light);
+  --border: var(--border-light);
+  --border-strong: var(--border-strong-light);
+  --shadow-card: var(--shadow-card-light);
+  --shadow-tile: var(--shadow-tile-light);
+
+  /* Radii & Motion */
+  --radius-btn: 12px;
+  --radius-input: 12px;
+  --radius-card: 16px;
+  --radius-card-sm: 14px;
+  --radius-chip: 8px;
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Browser UI alignment */
+  accent-color: var(--primary);
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-subtle: var(--surface-subtle-dark);
+    --surface-hover: var(--surface-hover-dark);
+    --text: var(--text-dark);
+    --text-body: var(--text-body-dark);
+    --text-muted: var(--text-muted-dark);
+    --primary: var(--primary-dark);
+    --primary-hover: var(--primary-hover-dark);
+    --primary-soft: var(--primary-soft-dark);
+    --primary-ink: var(--primary-ink-dark);
+    --accent: var(--accent-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --accent-ink: var(--accent-ink-dark);
+    --success: var(--success-dark);
+    --success-soft: var(--success-soft-dark);
+    --danger: var(--danger-dark);
+    --danger-soft: var(--danger-soft-dark);
+    --border: var(--border-dark);
+    --border-strong: var(--border-strong-dark);
+    --shadow-card: var(--shadow-card-dark);
+    --shadow-tile: var(--shadow-tile-dark);
   }
 }
 
+/* Sync manual <meta name="color-scheme"> override back into CSS color-scheme */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --shadow-card: var(--shadow-card-dark);
+  --shadow-tile: var(--shadow-tile-dark);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --shadow-card: var(--shadow-card-light);
+  --shadow-tile: var(--shadow-tile-light);
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+    --surface-hover: light-dark(var(--surface-hover-light), var(--surface-hover-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --text-body: light-dark(var(--text-body-light), var(--text-body-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --primary: light-dark(var(--primary-light), var(--primary-dark));
+    --primary-hover: light-dark(var(--primary-hover-light), var(--primary-hover-dark));
+    --primary-soft: light-dark(var(--primary-soft-light), var(--primary-soft-dark));
+    --primary-ink: light-dark(var(--primary-ink-light), var(--primary-ink-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+    --success: light-dark(var(--success-light), var(--success-dark));
+    --success-soft: light-dark(var(--success-soft-light), var(--success-soft-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --danger-soft: light-dark(var(--danger-soft-light), var(--danger-soft-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+  }
+}
+
+/* Fallback color mapping when light-dark() is unavailable and user overrides meta */
+@supports not (color: light-dark(white, black)) {
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-subtle: var(--surface-subtle-dark);
+    --surface-hover: var(--surface-hover-dark);
+    --text: var(--text-dark);
+    --text-body: var(--text-body-dark);
+    --text-muted: var(--text-muted-dark);
+    --primary: var(--primary-dark);
+    --primary-hover: var(--primary-hover-dark);
+    --primary-soft: var(--primary-soft-dark);
+    --accent: var(--accent-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --accent-ink: var(--accent-ink-dark);
+    --success: var(--success-dark);
+    --success-soft: var(--success-soft-dark);
+    --danger: var(--danger-dark);
+    --danger-soft: var(--danger-soft-dark);
+    --border: var(--border-dark);
+    --border-strong: var(--border-strong-dark);
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    --bg: var(--bg-light);
+    --surface: var(--surface-light);
+    --surface-subtle: var(--surface-subtle-light);
+    --surface-hover: var(--surface-hover-light);
+    --text: var(--text-light);
+    --text-body: var(--text-body-light);
+    --text-muted: var(--text-muted-light);
+    --primary: var(--primary-light);
+    --primary-hover: var(--primary-hover-light);
+    --primary-soft: var(--primary-soft-light);
+    --accent: var(--accent-light);
+    --accent-soft: var(--accent-soft-light);
+    --accent-ink: var(--accent-ink-light);
+    --success: var(--success-light);
+    --success-soft: var(--success-soft-light);
+    --danger: var(--danger-light);
+    --danger-soft: var(--danger-soft-light);
+    --border: var(--border-light);
+    --border-strong: var(--border-strong-light);
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), var(--font-inter), ui-sans-serif, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+}
+
+/* Base typography & tactile background */
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  text-rendering: optimizeLegibility;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-manrope), var(--font-inter), ui-sans-serif, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* Subtle dot-grid paper texture used sparingly on hero & game table */
+.bg-tile-grid {
+  background-image: radial-gradient(color-mix(in srgb, var(--border-strong) 55%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Consistent focus visibility */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Native modal dialog scroll containment (no body overflow locking) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(15, 20, 29, 0.52);
+  backdrop-filter: blur(4px);
+}
+
+/* Subtle stateful motion — opt-in for reduced motion safety */
+@keyframes mw-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mw-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes mw-letter-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-pop-in {
+  opacity: 1;
+}
+
+.animate-shake {
+  transform: none;
+}
+
+.animate-letter-swap {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-pop-in {
+    animation: mw-pop-in 190ms var(--ease-ui) both;
+  }
+  .animate-shake {
+    animation: mw-shake 220ms ease-in-out;
+  }
+  .animate-letter-swap {
+    animation: mw-letter-swap 210ms var(--ease-ui) both;
+  }
+}
+
+/* Dialog entry animation */
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: mw-pop-in 180ms var(--ease-ui) both;
+  }
+}
+
+/* Tabular figures for timers, scores & stats */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respect user in-app reduced motion setting toggle */
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
 }

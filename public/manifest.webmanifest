@@ -1,0 +1,55 @@
+{
+  "name": "M-Word — Word Chain Game",
+  "short_name": "M-Word",
+  "description": "One word leads to another. Play multiplayer English word chains online, offline, or against a bot.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F6F7F4",
+  "theme_color": "#315CEB",
+  "categories": ["games", "word", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Play Offline",
+      "short_name": "Offline",
+      "description": "Start a same-device or offline match",
+      "url": "/offline",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Play With Bot",
+      "short_name": "Bot",
+      "description": "Challenge Easy, Medium, or Hard bots",
+      "url": "/offline?tab=bot",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Online Rooms",
+      "short_name": "Online",
+      "description": "Join or create a multiplayer room",
+      "url": "/rooms/join",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
