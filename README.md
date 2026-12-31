@@ -183,3 +183,13 @@ See [.env.example](.env.example):
 ## Dictionary & License
 
 The curated English wordlist is built from the MIT-licensed [`word-list`](https://github.com/sindresorhus/word-list) package (public-domain ENABLE1 / Letterpress-derived corpus). See [docs/DICTIONARY_LICENSE.md](docs/DICTIONARY_LICENSE.md) for full details.
+
+<div align="center">
+
+Made by **[Ahmad](https://meshid.online/ahm19)** <br>
+You can pay a visit to my NFC Business **[MESHID](https://meshid.online)** <br>
+My portfolio **[Ahmad Hussain](https://knowahmad.meshid.online)** <br>
+If you like and use my work, **[Support ME](https://supportkori.com/ahm27)** 🌷 <br>
+⭐ If this template helps you, give the repo a star!
+
+</div>
